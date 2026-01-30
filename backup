@@ -1,0 +1,9 @@
+#!/bin/bash
+read -p "Enter the file name to backup: " file
+if [ -f "$file" ]; then
+        backup="${file}_$(date +%F_%H-%M_%s).bak"
+        cp "$file" "$backup"
+        echo "Backup created successfully: $backup"
+else
+        echo "Error: File does not exit"
+fi
